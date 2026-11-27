@@ -4755,7 +4755,50 @@ td {
 
 .site-news-list {
     display: grid;
-    gap: 18px;
+    gap: 12px;
+}
+
+.site-news-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.site-news-counter {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.site-news-arrows {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.site-news-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background: var(--card);
+    color: var(--text);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.site-news-arrow:hover,
+.site-news-arrow:focus-visible {
+    border-color: var(--yellow);
+    color: var(--yellow);
+    outline: none;
 }
 
 .featured[style*="display: none"] + .site-news-list {

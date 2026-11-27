@@ -28,6 +28,7 @@
   const SOUS_MENUS = {
     pressure: [
       { label: 'Stat communauté', href: 'stat.html', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg>' },
+      { label: 'Carte des pièges', href: 'cartePieges.html', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15m6-12v15"/></svg>' },
       { label: 'Mes stats', href: 'stat.html?onglet=mesStats', authRequired: true, icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg>' },
       { label: 'Nouvelle capture', href: 'nouvelleCapture.html', authRequired: true, icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>' },
       { label: 'Lieux des postes', href: 'carteCaptures.html', authRequired: true, icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15m6-12v15"/><circle cx="15" cy="9" r="1.5"/></svg>' },
@@ -44,6 +45,7 @@
     stat: 'pressure',
     nouvelleCapture: 'pressure',
     carteCaptures: 'pressure',
+    cartePieges: 'pressure',
     settings: 'pressure',
     profil: 'pressure',
     blog: 'blog',
@@ -59,6 +61,7 @@
     'stat.html': 'pressure',
     'nouvelleCapture.html': 'pressure',
     'carteCaptures.html': 'pressure',
+    'cartePieges.html': 'pressure',
     'settings.html': 'pressure',
     'profil.html': 'pressure',
     'login.html': 'pressure',

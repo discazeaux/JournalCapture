@@ -323,3 +323,42 @@ if (captures) {
     document.getElementById('statAppatDetail').textContent = 'Aucun appât enregistré cet automne.';
   }
 }
+
+function initCarrouselActualites() {
+  const container = document.getElementById('siteNewsCarousel');
+  const prevBtn = document.getElementById('siteNewsPrev');
+  const nextBtn = document.getElementById('siteNewsNext');
+  const counter = document.getElementById('siteNewsCounter');
+  if (!container) return;
+
+  const items = [...container.querySelectorAll('.site-news')];
+  if (!items.length) return;
+
+  let index = 0;
+
+  function afficher(nouvelIndex) {
+    index = (nouvelIndex + items.length) % items.length;
+    items.forEach((item, i) => {
+      item.hidden = i !== index;
+    });
+    if (counter) counter.textContent = `${index + 1} / ${items.length}`;
+  }
+
+  prevBtn?.addEventListener('click', () => afficher(index - 1));
+  nextBtn?.addEventListener('click', () => afficher(index + 1));
+
+  let touchStartX = null;
+  container.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0]?.clientX ?? null;
+  }, { passive: true });
+  container.addEventListener('touchend', (e) => {
+    if (touchStartX === null) return;
+    const dx = (e.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+    touchStartX = null;
+    if (Math.abs(dx) > 40) afficher(index + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  afficher(0);
+}
+
+initCarrouselActualites();

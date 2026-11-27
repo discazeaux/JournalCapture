@@ -6,6 +6,7 @@ export const APP_PATHS = {
   REDIGER: 'rediger.html',
   STATS: 'stat.html',
   NOUVELLE_CAPTURE: 'nouvelleCapture.html',
+  CARTE_PIEGES: 'cartePieges.html',
   SETTINGS: 'settings.html',
   REGLAGE_RUCHER: 'reglageRucher.html'
 };

@@ -147,6 +147,59 @@
     background: rgba(98, 189, 123, 0.18);
 }
 
+.legende-densite {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+}
+
+.legende-densite--vide {
+    background: rgba(110, 110, 110, 0.22);
+    border-color: #7c7c7c;
+}
+
+.legende-densite--moyenne {
+    background: rgba(230, 145, 35, 0.55);
+    border-color: #c87b16;
+}
+
+.legende-densite--forte {
+    background: rgba(51, 139, 88, 0.55);
+    border-color: #276f45;
+}
+
+.densite-badge-wrap {
+    border: 0;
+    background: transparent;
+}
+
+.densite-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.densite-badge--faible {
+    background: #338b58;
+}
+
+.densite-badge--moyenne {
+    background: #b8860b;
+}
+
+.densite-badge--forte {
+    background: #b44848;
+}
+
 .carte-compteur {
     margin-left: auto;
     font-weight: 700;
@@ -161,6 +214,13 @@
     border-radius: 8px;
     background: #e6ebe3;
     z-index: 0;
+}
+
+.carte-map canvas {
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    border: 0;
 }
 
 .poste-map-icon-wrap {

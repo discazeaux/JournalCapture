@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/img/ruche4.png">
+    <title>Carte publique des pièges — La ruche résiste</title>
+    <script src="js/config.js"></script>
+    <script src="js/cookies.js"></script>
+    <script src="js/navigation.js"></script>
+    <link rel="stylesheet" href="navigation.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="carteCaptures.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="09e3a93a-9f91-437e-846b-b3f5f8444ecb"></script>
+</head>
+<body class="page-carte-captures">
+    <div class="user-bar" id="userBar"></div>
+
+    <main class="carte-page">
+        <header class="carte-header">
+            <div>
+                <p class="carte-kicker">PRESSION DU FRELON</p>
+                <h1>Carte publique des pièges</h1>
+                <p class="carte-intro">Couverture continue des pièges actifs par secteur d’environ 1 km.</p>
+            </div>
+        </header>
+
+        <p id="cartePubliqueStatut" class="carte-statut" role="status" aria-live="polite" hidden>Chargement des secteurs…</p>
+        <div class="carte-legende" aria-label="Légende de la carte publique">
+            <span><i class="legende-densite legende-densite--vide" aria-hidden="true"></i> 0 à 1 piège / km²</span>
+            <span><i class="legende-densite legende-densite--moyenne" aria-hidden="true"></i> 2 à 5 pièges / km²</span>
+            <span><i class="legende-densite legende-densite--forte" aria-hidden="true"></i> Plus de 5 pièges / km²</span>
+            <label class="poste-tiers-toggle" for="inclureDataGouv">
+                <input type="checkbox" id="inclureDataGouv" checked>
+                <span>Inclure data.gouv.fr</span>
+            </label>
+            <span id="compteurPiegesPublics" class="carte-compteur"></span>
+        </div>
+
+        <div id="cartePiegesPublique" class="carte-map" role="region" aria-label="Carte publique de densité des pièges"></div>
+
+        <p id="infoDataGouv" class="carte-attribution"></p>
+        <p class="carte-attribution">Fond de carte © OpenStreetMap · Données agrégées par maille de 1 km × 1 km (zoom limité pour préserver l’anonymat)</p>
+    </main>
+
+    <footer>
+        <div class="footer-legal"><a href="confidentialite.html">Confidentialité &amp; cookies</a><a href="mentions-legales.html">Mentions légales</a></div>
+    </footer>
+    <script>
+        initNavigation({ univers: 'frelon', sectionActive: 'cartePieges' });
+    </script>
+    <script type="module" src="./js/pages/cartePieges.js"></script>
+</body>
+</html>
