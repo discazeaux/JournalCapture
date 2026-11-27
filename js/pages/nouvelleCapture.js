@@ -30,7 +30,7 @@ if (session) {
       .order('nom')
   ]);
 
-  postes = p || [];
+  postes = (p || []).filter((poste) => !poste.tiers);
   appats = a || [];
 }
 

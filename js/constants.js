@@ -50,6 +50,7 @@ export const DOM_IDS = {
     BTN_AJOUTER_APPAT: 'btnAjouterAppat',
     LIST_POSTES: 'listPostes',
     INPUT_NOM_POSTE: 'inputNomPoste',
+    INPUT_POSTE_TIERS: 'inputPosteTiers',
     BTN_AJOUTER_POSTE: 'btnAjouterPoste',
     TOAST: 'toast'
   }

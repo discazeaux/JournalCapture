@@ -42,10 +42,10 @@ function initialiserCarte() {
   }).addTo(map);
 }
 
-function markerIcon() {
+function markerIcon(estTiers = false) {
   return L.divIcon({
     className: 'poste-map-icon-wrap',
-    html: '<span class="poste-map-icon" aria-hidden="true"></span>',
+    html: `<span class="poste-map-icon${estTiers ? ' poste-map-icon--tiers' : ''}" aria-hidden="true"></span>`,
     iconSize: [24, 24],
     iconAnchor: [12, 12]
   });
@@ -65,29 +65,30 @@ function afficherPostes() {
 
   postesGeolocalises.forEach((post) => {
     const position = coordinates(post);
+    const estTiers = Boolean(post.tiers);
     const circle = L.circle(position, {
       radius: rayon,
-      color: '#338b58',
+      color: estTiers ? '#c97a2b' : '#338b58',
       weight: 2,
       opacity: 0.9,
-      fillColor: '#62bd7b',
+      fillColor: estTiers ? '#e59f4d' : '#62bd7b',
       fillOpacity: 0.18
     }).addTo(map);
-    const marker = L.marker(position, { icon: markerIcon() }).addTo(map);
+    const marker = L.marker(position, { icon: markerIcon(estTiers) }).addTo(map);
     const etat = post.actif ? 'Poste actif' : 'Poste inactif';
-    marker.bindPopup(`<strong>${escapeHtml(post.nom)}</strong><br>${escapeHtml(post.adresse || 'Adresse non renseignée')}<br><small>${etat} · rayon ${rayon} m</small>`);
+    marker.bindPopup(`<strong>${escapeHtml(post.nom)}</strong><br>${escapeHtml(post.adresse || 'Adresse non renseignée')}<br><small>${etat}${estTiers ? ' · Poste tiers' : ''} · rayon ${rayon} m</small>`);
     markerLayers.push(circle, marker);
 
     const item = document.createElement('button');
     item.type = 'button';
     item.className = 'lieu-item';
     item.innerHTML = `
-      <span class="lieu-item-marker" aria-hidden="true"></span>
+      <span class="lieu-item-marker${estTiers ? ' lieu-item-marker--tiers' : ''}" aria-hidden="true"></span>
       <span class="lieu-item-copy">
         <strong>${escapeHtml(post.nom)}</strong>
         <span>${escapeHtml(post.adresse || 'Adresse non renseignée')}</span>
       </span>
-      <span class="lieu-item-status ${post.actif ? 'is-active' : ''}">${post.actif ? 'Actif' : 'Inactif'}</span>
+      <span class="lieu-item-status ${post.actif ? 'is-active' : ''}">${estTiers ? 'Tiers · ' : ''}${post.actif ? 'Actif' : 'Inactif'}</span>
     `;
     item.addEventListener('click', () => {
       map.setView(position, Math.max(map.getZoom(), 14), { animate: true });
@@ -178,7 +179,7 @@ if (!session) {
 } else {
   const { data, error } = await supabase
     .from('postes_pieges')
-    .select('id, nom, adresse, latitude, longitude, actif, defaut')
+    .select('id, nom, adresse, latitude, longitude, actif, defaut, tiers')
     .eq('user_id', session.user.id)
     .order('nom');
 

@@ -133,6 +133,12 @@
     box-shadow: 0 0 0 1px #235d3d;
 }
 
+.legende-point--tiers,
+.lieu-item-marker--tiers {
+    background: #c97a2b;
+    box-shadow: 0 0 0 1px #8d5218;
+}
+
 .legende-rayon {
     width: 17px;
     height: 12px;
@@ -169,6 +175,11 @@
     border-radius: 50%;
     background: #327f56;
     box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45), 0 0 0 2px #235d3d;
+}
+
+.poste-map-icon--tiers {
+    background: #c97a2b;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45), 0 0 0 2px #8d5218;
 }
 
 .lieux-section {

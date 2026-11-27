@@ -772,6 +772,19 @@ function renderPostes() {
           <button class="btn-rm" data-id="${p.id}" title="Supprimer">✕</button>
         </div>
       </div>
+      <div class="poste-tiers">
+        <div class="poste-tiers-label-group">
+          <label class="poste-tiers-toggle" for="tiersPoste-${p.id}">
+            <input type="checkbox" id="tiersPoste-${p.id}" class="checkbox-poste-tiers" data-id="${p.id}" ${p.tiers ? 'checked' : ''}>
+            <span>Poste tiers</span>
+          </label>
+          <button type="button" class="info-bulle" aria-label="Information sur le poste tiers" title="La personne qui vide et entretient ce piège n’est pas vous.">
+            ?
+            <span class="info-bulle-texte" role="tooltip">La personne qui vide et entretient ce piège n’est pas vous.</span>
+          </button>
+        </div>
+        <span class="poste-tiers-etat">${p.tiers ? 'Oui' : 'Non'}</span>
+      </div>
       <div class="poste-adresse">
         <label for="adressePoste-${p.id}">Adresse complète <span>(facultative)</span></label>
         <div class="adresse-lookup">
@@ -846,6 +859,10 @@ function renderPostes() {
 
   list.querySelectorAll('.btn-rm').forEach((btn) => {
     btn.addEventListener('click', () => supprimerPoste(btn.dataset.id));
+  });
+
+  list.querySelectorAll('.checkbox-poste-tiers').forEach((checkbox) => {
+    checkbox.addEventListener('change', () => togglePosteTiers(checkbox.dataset.id, checkbox.checked, checkbox));
   });
 
   list.querySelectorAll('.poste-card').forEach((card) => {
@@ -1312,6 +1329,8 @@ async function ajouterAppat() {
 
 async function ajouterPoste() {
   const nom = document.getElementById(DOM_IDS.SETTINGS.INPUT_NOM_POSTE)?.value.trim();
+  const inputTiers = document.getElementById(DOM_IDS.SETTINGS.INPUT_POSTE_TIERS);
+  const tiers = Boolean(inputTiers?.checked);
 
   if (!nom) {
     toast(UI_MESSAGES.settings.requireName, true);
@@ -1325,6 +1344,7 @@ async function ajouterPoste() {
     type_piege: '',
     nombre: 1,
     methodes_piegeage: [],
+    tiers,
     actif: true,
     defaut: premierDefaut
   }).select('*').single();
@@ -1336,8 +1356,33 @@ async function ajouterPoste() {
 
   state.postes.push(data);
   document.getElementById(DOM_IDS.SETTINGS.INPUT_NOM_POSTE).value = '';
+  if (inputTiers) inputTiers.checked = false;
   renderPostes();
   toast(UI_MESSAGES.settings.posteAdded);
+}
+
+async function togglePosteTiers(id, estTiers, checkbox) {
+  checkbox.disabled = true;
+  const { error } = await supabase
+    .from('postes_pieges')
+    .update({ tiers: estTiers })
+    .eq('id', id)
+    .eq('user_id', session.user.id);
+  checkbox.disabled = false;
+
+  if (error) {
+    checkbox.checked = !estTiers;
+    toast('Erreur : ' + error.message, true);
+    return;
+  }
+
+  const poste = state.postes.find((x) => x.id === id);
+  if (poste) poste.tiers = estTiers;
+
+  const etat = checkbox.closest('.poste-tiers')?.querySelector('.poste-tiers-etat');
+  if (etat) etat.textContent = estTiers ? 'Oui' : 'Non';
+
+  toast(estTiers ? 'Poste tiers : oui ✓' : 'Poste tiers : non');
 }
 
 async function togglePoste(id, estActif) {

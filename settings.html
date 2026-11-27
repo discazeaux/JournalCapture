@@ -64,6 +64,16 @@
                     <input type="text" id="inputNomPoste" placeholder="Nom du poste (ex: Jardin nord, Poulailler…)" maxlength="80">
                 </div>
                 <div class="form-row">
+                    <div class="poste-tiers-label-group">
+                        <label class="poste-tiers-toggle" for="inputPosteTiers">
+                            <input type="checkbox" id="inputPosteTiers">
+                            <span>Poste tiers</span>
+                        </label>
+                        <button type="button" class="info-bulle" aria-label="Information sur le poste tiers" title="La personne qui vide et entretient ce piège n’est pas vous.">
+                            ?
+                            <span class="info-bulle-texte" role="tooltip">La personne qui vide et entretient ce piège n’est pas vous.</span>
+                        </button>
+                    </div>
                     <button type="button" class="btn-add ml-auto" id="btnAjouterPoste">＋ Ajouter</button>
                 </div>
             </div>
