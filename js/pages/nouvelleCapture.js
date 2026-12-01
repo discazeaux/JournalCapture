@@ -4,9 +4,7 @@ import { initUserBar } from '../auth.js';
 const { session, profil } = await initUserBar({ elementId: 'userBar' });
 
 let lieuDefaut = 'maison';
-if (session && profil?.codePostal) {
-  lieuDefaut = profil.codePostal;
-}
+// Le lieu par défaut sera mis à jour avec le premier poste actif s'il y en a un
 
 if (!session) {
   window.location.href = 'login.html';

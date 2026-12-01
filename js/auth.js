@@ -24,7 +24,7 @@ export async function chargerProfil() {
 
   const { data: profil, error } = await supabase
     .from('profils')
-    .select('pseudo, role, codePostal')
+    .select('pseudo, role')
     .eq('id', session.user.id)
     .maybeSingle();
 
@@ -42,17 +42,16 @@ export async function chargerProfil() {
     .from('profils')
     .insert({
       id: session.user.id,
-      pseudo: metadata.pseudo,
-      codePostal: metadata.codePostal || ''
+      pseudo: metadata.pseudo
     })
-    .select('pseudo, role, codePostal')
+    .select('pseudo, role')
     .single();
 
   if (erreurCreation) {
     console.error('Erreur création du profil à la connexion:', erreurCreation);
     return {
       session,
-      profil: { pseudo: metadata.pseudo, codePostal: metadata.codePostal || '' }
+      profil: { pseudo: metadata.pseudo }
     };
   }
 

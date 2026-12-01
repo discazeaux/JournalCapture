@@ -76,7 +76,6 @@ export async function seConnecter() {
 
 export async function sInscrire() {
   const pseudo = document.getElementById(DOM_IDS.LOGIN.INSCRIPTION_PSEUDO)?.value.trim();
-  const codePostal = document.getElementById(DOM_IDS.LOGIN.INSCRIPTION_CODE_POSTAL)?.value.trim();
   const email = document.getElementById(DOM_IDS.LOGIN.INSCRIPTION_EMAIL)?.value.trim();
   const password = document.getElementById(DOM_IDS.LOGIN.INSCRIPTION_PASSWORD)?.value;
   const btn = document.getElementById(DOM_IDS.LOGIN.BTN_INSCRIPTION);
@@ -99,7 +98,7 @@ export async function sInscrire() {
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { data: { pseudo, codePostal } }
+    options: { data: { pseudo } }
   });
 
   if (error) {
