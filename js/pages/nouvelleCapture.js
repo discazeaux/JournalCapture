@@ -3,9 +3,6 @@ import { initUserBar } from '../auth.js';
 
 const { session, profil } = await initUserBar({ elementId: 'userBar' });
 
-let lieuDefaut = 'maison';
-// Le lieu par défaut sera mis à jour avec le premier poste actif s'il y en a un
-
 if (!session) {
   window.location.href = 'login.html';
   const form = document.getElementById('captureForm');
@@ -301,7 +298,6 @@ function initialiserValeursParDefaut() {
   const now = new Date();
   document.getElementById('date_capture').value = now.toISOString().split('T')[0];
   document.getElementById('heure_capture').value = now.toTimeString().substring(0, 5);
-  document.getElementById('lieu').value = lieuDefaut;
 }
 
 initialiserValeursParDefaut();
@@ -345,7 +341,6 @@ document.getElementById('captureForm').addEventListener('submit', async (e) => {
       nombre_europeen: Number(document.getElementById('nombre_europeen').value) || 0,
       nombre_autres: Number(document.getElementById('nombre_autres').value) || 0,
       user_id: session ? session.user.id : null,
-      lieu: document.getElementById('lieu').value,
       notes,
       poste_id: posteId,
       appat_id: appatId,
