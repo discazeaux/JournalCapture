@@ -1,10 +1,10 @@
-import { supabase } from '../supabase.js';
-import { initUserBar } from '../auth.js';
+import { supabase } from '../../js/supabase.js';
+import { initUserBar } from '../../js/auth.js';
 
 const { session, profil } = await initUserBar({ elementId: 'userBar' });
 
 if (!session) {
-  window.location.href = 'login.html';
+  window.location.href = '/login.html';
   const form = document.getElementById('captureForm');
   if (form) form.style.display = 'none';
 }

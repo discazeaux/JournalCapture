@@ -1,6 +1,6 @@
-import { supabase } from '../supabase.js';
-import { initUserBar } from '../auth.js';
-import { escapeHtml } from '../utils/escape.js';
+import { supabase } from '../../js/supabase.js';
+import { initUserBar } from '../../js/auth.js';
+import { escapeHtml } from '../../js/utils/escape.js';
 
 const sectionCommunaute = document.getElementById('sectionCommunaute');
 const sectionMesStats = document.getElementById('sectionMesStats');

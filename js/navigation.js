@@ -25,6 +25,23 @@
     { id: 'blog', label: 'Blog', href: 'blog.html' }
   ];
 
+  const ROUTES_PAGES = {
+    'stat.html': '/Frelon/stat.html',
+    'cartePieges.html': '/Frelon/cartePieges.html',
+    'nouvelleCapture.html': '/Frelon/nouvelleCapture.html',
+    'carteCaptures.html': '/Frelon/carteCaptures.html',
+    'settings.html': '/Frelon/settings.html',
+    'suiviRucher.html': '/suiviRucher/suiviRucher.html',
+    'suiviMiellerie.html': '/suiviRucher/suiviMiellerie.html',
+    'reglageRucher.html': '/suiviRucher/reglageRucher.html',
+    'blog.html': '/blog/blog.html'
+  };
+
+  function cheminPage(href) {
+    const [page, query] = href.split('?');
+    return `${ROUTES_PAGES[page] || `/${page}`}${query ? `?${query}` : ''}`;
+  }
+
   const SOUS_MENUS = {
     pressure: [
       { label: 'Stat communauté', href: 'stat.html', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg>' },
@@ -152,7 +169,7 @@
       const active = sectionCourante === lien.id;
       const pageExacte = page === lien.href;
       const ariaCourante = active ? ` aria-current="${pageExacte ? 'page' : 'location'}"` : '';
-      return `<a class="site-nav-link${active ? ' active' : ''}" href="${lien.href}"${ariaCourante}>${lien.label}</a>`;
+      return `<a class="site-nav-link${active ? ' active' : ''}" href="${cheminPage(lien.href)}"${ariaCourante}>${lien.label}</a>`;
     }).join('');
     const liensSousMenu = (PAGES_SANS_SOUS_MENU.has(page) ? [] : SOUS_MENUS[sectionCourante] || [])
       .filter((lien) => estConnecte || !lien.authRequired);
@@ -164,19 +181,19 @@
         const active = page === href
           && (tabDemande ? currentUrl.searchParams.get('onglet') === tabDemande : !currentUrl.searchParams.has('onglet'));
         const ariaCourante = active ? ' aria-current="page"' : '';
-        return `<a class="site-nav-sublink${active ? ' active' : ''}" href="${lien.href}"${ariaCourante}>${lien.icon}${lien.label}</a>`;
+        return `<a class="site-nav-sublink${active ? ' active' : ''}" href="${cheminPage(lien.href)}"${ariaCourante}>${lien.icon}${lien.label}</a>`;
       }).join('')}</nav>`
       : '';
 
     nav.innerHTML = `
       <div class="site-nav-inner">
-        <a class="site-nav-brand" href="index.html">
-          <img src="img/ruche4.png" alt="">
+        <a class="site-nav-brand" href="/index.html">
+          <img src="/img/ruche4.png" alt="">
           <span>La ruche résiste</span>
         </a>
         <div class="site-nav-links">${liens}</div>
         <div class="site-nav-actions">
-          ${estConnecte ? '' : '<a class="site-nav-login" id="lienConnexion" href="login.html">Se connecter</a>'}
+          ${estConnecte ? '' : '<a class="site-nav-login" id="lienConnexion" href="/login.html">Se connecter</a>'}
         </div>
       </div>
       ${sousMenu ? `<div class="site-nav-divider site-nav-divider--${sectionCourante}" aria-hidden="true"></div>` : ''}

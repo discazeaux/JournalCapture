@@ -1,5 +1,5 @@
-import { supabase } from '../supabase.js';
-import { initUserBar } from '../auth.js';
+import { supabase } from '../../js/supabase.js';
+import { initUserBar } from '../../js/auth.js';
 
 const mapElement = document.getElementById('cartePiegesPublique');
 const statusElement = document.getElementById('cartePubliqueStatut');

@@ -1,6 +1,6 @@
-import { supabase } from '../supabase.js';
-import { initUserBar } from '../auth.js';
-import { escapeHtml } from '../utils/escape.js';
+import { supabase } from '../../js/supabase.js';
+import { initUserBar } from '../../js/auth.js';
+import { escapeHtml } from '../../js/utils/escape.js';
 
 const mapElement = document.getElementById('carteLieux');
 const statusElement = document.getElementById('carteStatut');
@@ -106,7 +106,7 @@ function afficherPostes() {
         <strong>${escapeHtml(post.nom)}</strong>
         <span>${post.adresse ? `${escapeHtml(post.adresse)} · coordonnées manquantes` : 'Adresse à ajouter dans les réglages'}</span>
       </span>
-      <a class="lieu-item-edit" href="settings.html">Réglages</a>
+      <a class="lieu-item-edit" href="/Frelon/settings.html">Réglages</a>
     `;
     listElement.appendChild(item);
   });
@@ -175,7 +175,7 @@ initialiserCarte();
 if (!session) {
   setStatus('Connectez-vous pour afficher vos postes de piégeage.');
   afficherEtatSelectCodePostal('Connectez-vous pour voir les codes postaux');
-  listElement.innerHTML = '<p class="lieux-empty"><a href="login.html">Se connecter</a></p>';
+  listElement.innerHTML = '<p class="lieux-empty"><a href="/login.html">Se connecter</a></p>';
 } else {
   const { data, error } = await supabase
     .from('postes_pieges')

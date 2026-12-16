@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="/img/ruche4.png">
     <title>Suivi du rucher — La ruche résiste</title>
-    <script src="js/config.js"></script>
-    <script src="js/cookies.js"></script>
-    <script src="js/navigation.js"></script>
+    <script src="/js/config.js"></script>
+    <script src="/js/cookies.js"></script>
+    <script src="/js/navigation.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
-    <link rel="stylesheet" href="navigation.css">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="/navigation.css">
+    <link rel="stylesheet" href="/styles.css">
     <script defer src="https://cloud.umami.is/script.js" data-website-id="09e3a93a-9f91-437e-846b-b3f5f8444ecb"></script>
 </head>
 <body>
@@ -22,7 +22,7 @@
         <div class="message error suivi-rucher-auth" id="suiviRucherAuth" style="display:none">
             <strong>Connectez-vous pour accéder au suivi du rucher.</strong>
             <p>Connectez-vous pour suivre vos ruches et ruchettes, vos traitements et leur état de santé.</p>
-            <a class="auth-button auth-connexion" href="login.html">🔐 Se connecter</a>
+            <a class="auth-button auth-connexion" href="/login.html">🔐 Se connecter</a>
         </div>
         <section class="settings-section registre-global-section" aria-labelledby="registreGlobalTitle">
             <div class="registre-global-heading">
@@ -60,14 +60,14 @@
         <div>
             <a href="https://www.flaticon.com/fr/icones-gratuites/abeille" title="abeille icônes">Abeille icônes créées par iconixar - Flaticon</a>
         </div>
-        <div class="footer-legal"><a href="confidentialite.html">Confidentialité &amp; cookies</a><a href="mentions-legales.html">Mentions légales</a></div>
+        <div class="footer-legal"><a href="/confidentialite.html">Confidentialité &amp; cookies</a><a href="/mentions-legales.html">Mentions légales</a></div>
     </footer>
 
     <script>
         initNavigation({ univers: 'rucher', sectionActive: 'suiviRucher' });
     </script>
     <script type="module">
-        import './js/pages/settings.js';
+        import '/js/pages/settings.js';
     </script>
 </body>
 </html>

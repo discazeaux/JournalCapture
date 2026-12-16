@@ -84,7 +84,7 @@ async function chargerCommentairesAValider() {
       : 'Anonyme';
     const article = commentaire.articles;
     const lienArticle = article?.slug
-      ? `<a class="admin-comment-article" href="article.html?slug=${encodeURIComponent(article.slug)}">${escapeHtml(article.titre || 'Article sans titre')}</a>`
+      ? `<a class="admin-comment-article" href="/blog/article.html?slug=${encodeURIComponent(article.slug)}">${escapeHtml(article.titre || 'Article sans titre')}</a>`
       : '<span class="admin-comment-article">Article indisponible</span>';
 
     return `
@@ -217,7 +217,7 @@ if (featured) {
       year: 'numeric', month: 'long', day: 'numeric'
     });
 
-    document.getElementById('featuredLien').href = `article.html?slug=${encodeURIComponent(a.slug)}`;
+    document.getElementById('featuredLien').href = `/blog/article.html?slug=${encodeURIComponent(a.slug)}`;
     document.getElementById('featuredTitre').textContent = a.titre || 'Sans titre';
     document.getElementById('featuredDate').textContent = date;
 

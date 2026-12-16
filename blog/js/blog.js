@@ -1,6 +1,6 @@
-import { supabase } from '../supabase.js';
-import { initUserBar } from '../auth.js';
-import { escapeHtml } from '../utils/escape.js';
+import { supabase } from '../../js/supabase.js';
+import { initUserBar } from '../../js/auth.js';
+import { escapeHtml } from '../../js/utils/escape.js';
 
 const articlesEl = document.getElementById('articles');
 const { session, profil } = await initUserBar({ elementId: 'userBar' });
@@ -22,7 +22,7 @@ if (estAdmin) {
       });
 
       return `
-        <a class="brouillon-card" href="rediger.html?slug=${encodeURIComponent(b.slug)}">
+        <a class="brouillon-card" href="/blog/rediger.html?slug=${encodeURIComponent(b.slug)}">
           <div>
             <h3>${escapeHtml(b.titre || 'Sans titre')}</h3>
             <div class="date">${date} — brouillon</div>
@@ -51,7 +51,7 @@ if (error) {
 } else if (!articles || articles.length === 0) {
   articlesEl.insertAdjacentHTML('beforeend', `
     <div class="empty">
-      <span class="bee"><img class="bee-svg" src="img/rucher2.png" alt="Ruche" aria-label="Ruche"></span>
+      <span class="bee"><img class="bee-svg" src="/blog/img/rucher2.png" alt="Ruche" aria-label="Ruche"></span>
       Aucun article publié pour le moment.
     </div>
   `);
@@ -70,7 +70,7 @@ if (error) {
       .slice(0, 200);
 
     return `
-      <a class="article-card" href="article.html?slug=${encodeURIComponent(a.slug)}">
+      <a class="article-card" href="/blog/article.html?slug=${encodeURIComponent(a.slug)}">
         ${estAdmin ? `<span class="article-actions" data-slug="${encodeURIComponent(a.slug)}">✏️ Modifier</span>` : ''}
         <h2>${escapeHtml(a.titre)}</h2>
         <div class="date">${date}</div>
@@ -83,7 +83,7 @@ if (error) {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      window.location.href = `rediger.html?slug=${btn.dataset.slug}`;
+      window.location.href = `/blog/rediger.html?slug=${btn.dataset.slug}`;
     });
   });
 }

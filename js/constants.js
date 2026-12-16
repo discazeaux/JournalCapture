@@ -1,14 +1,14 @@
 export const APP_PATHS = {
-  HOME: 'index.html',
-  LOGIN: 'login.html',
-  BLOG: 'blog.html',
-  ARTICLE: 'article.html',
-  REDIGER: 'rediger.html',
-  STATS: 'stat.html',
-  NOUVELLE_CAPTURE: 'nouvelleCapture.html',
-  CARTE_PIEGES: 'cartePieges.html',
-  SETTINGS: 'settings.html',
-  REGLAGE_RUCHER: 'reglageRucher.html'
+  HOME: '/index.html',
+  LOGIN: '/login.html',
+  BLOG: '/blog/blog.html',
+  ARTICLE: '/blog/article.html',
+  REDIGER: '/blog/rediger.html',
+  STATS: '/Frelon/stat.html',
+  NOUVELLE_CAPTURE: '/Frelon/nouvelleCapture.html',
+  CARTE_PIEGES: '/Frelon/cartePieges.html',
+  SETTINGS: '/Frelon/settings.html',
+  REGLAGE_RUCHER: '/suiviRucher/reglageRucher.html'
 };
 
 export const ROLES = {

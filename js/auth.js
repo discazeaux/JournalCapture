@@ -66,14 +66,14 @@ export function getPseudo(session, profil) {
 // Déconnexion puis redirection, centralisée.
 async function deconnecter() {
   await supabase.auth.signOut();
-  window.location.href = 'login.html';
+  window.location.href = '/login.html';
 }
 
 // Rendu de la barre quand l'utilisateur est connecté.
 function afficherDeconnexion(bar, pseudo) {
   bar.innerHTML = `
     <span class="bee-small">🐝</span>
-    <a class="pseudo" href="profil.html" aria-label="Voir mon profil">${escapeHtml(pseudo)}</a>
+    <a class="pseudo" href="/profil.html" aria-label="Voir mon profil">${escapeHtml(pseudo)}</a>
     <button id="btnUserDeco">Se déconnecter</button>
   `;
   bar.style.display = '';
@@ -90,7 +90,7 @@ function afficherConnexion(bar) {
   bar.innerHTML = `<button id="btnUserConnexion">Se connecter</button>`;
   bar.style.display = '';
   document.getElementById('btnUserConnexion').addEventListener('click', () => {
-    window.location.href = 'login.html';
+    window.location.href = '/login.html';
   });
 }
 

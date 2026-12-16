@@ -1,9 +1,9 @@
-import { supabase } from '../supabase.js';
-import { initUserBar } from '../auth.js';
-import { escapeHtml } from '../utils/escape.js';
-import { chargerCausesPertes } from '../utils/causesPertes.js';
-import { chargerTraitementsPossibles } from '../utils/traitementsPossibles.js';
-import { chargerAppellationsMiellerie } from '../utils/appellationsMiellerie.js';
+import { supabase } from '../../js/supabase.js';
+import { initUserBar } from '../../js/auth.js';
+import { escapeHtml } from '../../js/utils/escape.js';
+import { chargerCausesPertes } from '../../js/utils/causesPertes.js';
+import { chargerTraitementsPossibles } from '../../js/utils/traitementsPossibles.js';
+import { chargerAppellationsMiellerie } from '../../js/utils/appellationsMiellerie.js';
 
 let session = null;
 let ruchers = [];

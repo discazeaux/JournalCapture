@@ -1,6 +1,6 @@
-import { supabase } from '../supabase.js';
-import { initUserBar } from '../auth.js';
-import { escapeHtml } from '../utils/escape.js';
+import { supabase } from '../../js/supabase.js';
+import { initUserBar } from '../../js/auth.js';
+import { escapeHtml } from '../../js/utils/escape.js';
 
 const container = document.getElementById('articleContainer');
 const { session, profil } = await initUserBar({ elementId: 'userBar' });
@@ -71,7 +71,7 @@ if (!slug) {
         <div class="content">${htmlContenu}</div>
         ${estAdmin ? `
           <div class="article-edit-bar">
-            <a class="edit-btn" href="rediger.html?slug=${encodeURIComponent(slug)}">✏️ Modifier cet article</a>
+            <a class="edit-btn" href="/blog/rediger.html?slug=${encodeURIComponent(slug)}">✏️ Modifier cet article</a>
           </div>
         ` : ''}
       </article>

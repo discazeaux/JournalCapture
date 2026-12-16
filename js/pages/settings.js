@@ -160,7 +160,7 @@ function renderRuchers() {
 
   if (!state.ruchers.length) {
     list.innerHTML = document.getElementById('suiviRucherAuth')
-      ? '<p class="empty">Aucun rucher. <a href="reglageRucher.html">Accéder aux réglages pour en ajouter un.</a></p>'
+      ? '<p class="empty">Aucun rucher. <a href="/suiviRucher/reglageRucher.html">Accéder aux réglages pour en ajouter un.</a></p>'
       : '<p class="empty">Aucun rucher. Ajoutez-en un ci-dessous.</p>';
     return;
   }

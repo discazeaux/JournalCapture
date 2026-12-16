@@ -1,5 +1,5 @@
-import { supabase } from '../supabase.js';
-import { initUserBar } from '../auth.js';
+import { supabase } from '../../js/supabase.js';
+import { initUserBar } from '../../js/auth.js';
 
 const editorContainer = document.getElementById('editorContainer');
 const { session, profil } = await initUserBar({ elementId: 'userBar' });
@@ -11,7 +11,7 @@ if (!session) {
       <span class="bee">🐝</span>
       Vous devez être connecté pour rédiger un article.
       <br><br>
-      <a href="login.html">Se connecter</a>
+      <a href="/login.html">Se connecter</a>
     </div>
   `;
 } else if (!estAdmin) {
@@ -20,7 +20,7 @@ if (!session) {
       <span class="bee">🐝</span>
       Accès réservé à l'administrateur du site.
       <br><br>
-      <a href="blog.html">← Retour au blog</a>
+      <a href="/blog/blog.html">← Retour au blog</a>
     </div>
   `;
 } else {
@@ -174,7 +174,7 @@ if (!session) {
 
       if (publie) {
         setTimeout(() => {
-          window.location.href = `article.html?slug=${encodeURIComponent(slug)}`;
+          window.location.href = `/blog/article.html?slug=${encodeURIComponent(slug)}`;
         }, 1200);
       }
     }
