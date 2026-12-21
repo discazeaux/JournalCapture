@@ -296,11 +296,152 @@ dureeInput.addEventListener('change', () => {
 
 function initialiserValeursParDefaut() {
   const now = new Date();
-  document.getElementById('date_capture').value = now.toISOString().split('T')[0];
+  const dateLocale = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  document.getElementById('date_capture').value = dateLocale;
   document.getElementById('heure_capture').value = now.toTimeString().substring(0, 5);
 }
 
 initialiserValeursParDefaut();
+
+const compteursCapture = {
+  nombre: 0,
+  vv_fondatrices: 0,
+  vv_ouvrieres: 0,
+  vv_indetermines: 0,
+  nombre_europeen: 0,
+  nombre_autres: 0
+};
+let detailsAsiatiquesOuvertsManuellement = false;
+
+function totalAsiatique() {
+  return document.getElementById('asianDetailed').hidden
+    ? compteursCapture.nombre
+    : compteursCapture.vv_fondatrices + compteursCapture.vv_ouvrieres + compteursCapture.vv_indetermines;
+}
+
+function actualiserCompteursCapture() {
+  document.getElementById('vvFondatricesCount').value = compteursCapture.vv_fondatrices;
+  document.getElementById('vvOuvrieresCount').value = compteursCapture.vv_ouvrieres;
+  document.getElementById('vvIndeterminesCount').value = compteursCapture.vv_indetermines;
+  document.getElementById('nombreSimpleCount').value = compteursCapture.nombre;
+  document.getElementById('nombreTotalAsian').textContent = totalAsiatique();
+  document.getElementById('nombreEuropeenCount').value = compteursCapture.nombre_europeen;
+  document.getElementById('nombreAutresCount').value = compteursCapture.nombre_autres;
+
+  document.querySelectorAll('.capture-counter-button[data-counter]').forEach((button) => {
+    const compteur = button.dataset.counter;
+    const minimumSimple = compteursCapture.vv_fondatrices + compteursCapture.vv_ouvrieres;
+    button.disabled = button.dataset.change === '-1' && (
+      compteur === 'nombre'
+        ? compteursCapture.nombre <= minimumSimple
+        : compteursCapture[compteur] === 0
+    );
+  });
+
+  document.getElementById('captureProtocolAlert').hidden = compteursCapture.nombre_europeen <= totalAsiatique();
+}
+
+function afficherDetailsAsiatiques(ouverts, choixManuel = false) {
+  const details = document.getElementById('asianDetailed');
+  const simple = document.getElementById('asianSimple');
+  const toggle = document.getElementById('toggleAsianDetails');
+
+  if (ouverts && details.hidden) {
+    compteursCapture.vv_indetermines = Math.max(
+      0,
+      compteursCapture.nombre - compteursCapture.vv_fondatrices - compteursCapture.vv_ouvrieres
+    );
+    compteursCapture.nombre = compteursCapture.vv_fondatrices + compteursCapture.vv_ouvrieres + compteursCapture.vv_indetermines;
+  } else if (!ouverts && !details.hidden) {
+    compteursCapture.nombre = totalAsiatique();
+  }
+
+  details.hidden = !ouverts;
+  simple.hidden = ouverts;
+  toggle.setAttribute('aria-expanded', String(ouverts));
+  toggle.textContent = ouverts ? 'Utiliser un compteur simple' : 'Distinguer reines et ouvrières';
+  if (choixManuel) detailsAsiatiquesOuvertsManuellement = true;
+  actualiserCompteursCapture();
+}
+
+function actualiserPeriodeCapture() {
+  const valeurDate = document.getElementById('date_capture').value;
+  const mois = valeurDate ? Number(valeurDate.split('-')[1]) : new Date().getMonth() + 1;
+  const note = document.getElementById('captureSeasonNote');
+
+  if (mois >= 2 && mois <= 4) {
+    note.textContent = 'Piégeage de printemps : vérifiez chaque taille (seuils MNHN, 2017).';
+    if (!detailsAsiatiquesOuvertsManuellement) afficherDetailsAsiatiques(true);
+  } else if (mois === 5 || mois === 6) {
+    note.textContent = 'Les premières ouvrières arrivent, vérifiez la taille.';
+    if (!detailsAsiatiquesOuvertsManuellement) afficherDetailsAsiatiques(true);
+  } else if (mois >= 9 && mois <= 11) {
+    note.textContent = 'À l’automne, les futures reines sont difficiles à reconnaître à l’œil : un compteur simple est proposé.';
+    if (!detailsAsiatiquesOuvertsManuellement) afficherDetailsAsiatiques(false);
+  } else {
+    note.textContent = 'En dehors du printemps, un compteur simple est proposé. Vous pouvez distinguer les castes si vous le souhaitez.';
+    if (!detailsAsiatiquesOuvertsManuellement) afficherDetailsAsiatiques(false);
+  }
+}
+
+document.getElementById('toggleAsianDetails').addEventListener('click', () => {
+  afficherDetailsAsiatiques(document.getElementById('asianDetailed').hidden, true);
+});
+
+document.querySelectorAll('.capture-counter-button[data-counter]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const nomCompteur = button.dataset.counter;
+    const variation = Number(button.dataset.change);
+    if (nomCompteur === 'nombre') {
+      compteursCapture.nombre = Math.max(
+        compteursCapture.vv_fondatrices + compteursCapture.vv_ouvrieres,
+        compteursCapture.nombre + variation
+      );
+      compteursCapture.vv_indetermines = compteursCapture.nombre - compteursCapture.vv_fondatrices - compteursCapture.vv_ouvrieres;
+    } else {
+      compteursCapture[nomCompteur] = Math.max(0, compteursCapture[nomCompteur] + variation);
+    }
+    actualiserCompteursCapture();
+  });
+});
+
+document.querySelectorAll('.capture-counter-input[data-counter]').forEach((input) => {
+  function mettreAJourCompteurSaisi() {
+    if (input.value === '') return;
+
+    const valeur = Number(input.value);
+    if (!Number.isSafeInteger(valeur) || valeur < 0) {
+      actualiserCompteursCapture();
+      return;
+    }
+
+    const nomCompteur = input.dataset.counter;
+    if (nomCompteur === 'nombre') {
+      compteursCapture.nombre = Math.max(
+        compteursCapture.vv_fondatrices + compteursCapture.vv_ouvrieres,
+        valeur
+      );
+      compteursCapture.vv_indetermines = compteursCapture.nombre - compteursCapture.vv_fondatrices - compteursCapture.vv_ouvrieres;
+    } else {
+      compteursCapture[nomCompteur] = valeur;
+    }
+
+    actualiserCompteursCapture();
+  }
+
+  input.addEventListener('input', mettreAJourCompteurSaisi);
+  input.addEventListener('change', () => {
+    if (input.value === '') input.value = compteursCapture[input.dataset.counter];
+    else mettreAJourCompteurSaisi();
+  });
+});
+
+document.getElementById('date_capture').addEventListener('change', () => {
+  detailsAsiatiquesOuvertsManuellement = false;
+  actualiserPeriodeCapture();
+});
+
+actualiserPeriodeCapture();
 
 document.getElementById('captureForm').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -337,9 +478,11 @@ document.getElementById('captureForm').addEventListener('submit', async (e) => {
       heure_capture: document.getElementById('heure_capture').value,
       methode: document.getElementById('methode').value,
       duree: secondes,
-      nombre: Number(document.getElementById('nombre').value) || 0,
-      nombre_europeen: Number(document.getElementById('nombre_europeen').value) || 0,
-      nombre_autres: Number(document.getElementById('nombre_autres').value) || 0,
+      nombre: totalAsiatique(),
+      vv_fondatrices: document.getElementById('asianDetailed').hidden ? 0 : compteursCapture.vv_fondatrices,
+      vv_ouvrieres: document.getElementById('asianDetailed').hidden ? 0 : compteursCapture.vv_ouvrieres,
+      nombre_europeen: compteursCapture.nombre_europeen,
+      nombre_autres: compteursCapture.nombre_autres,
       user_id: session ? session.user.id : null,
       notes,
       poste_id: posteId,
@@ -359,9 +502,8 @@ document.getElementById('captureForm').addEventListener('submit', async (e) => {
   alert('Capture enregistrée !');
 
   document.getElementById('methode').value = '';
-  document.getElementById('nombre').value = 0;
-  document.getElementById('nombre_europeen').value = 0;
-  document.getElementById('nombre_autres').value = 0;
+  Object.keys(compteursCapture).forEach((cle) => { compteursCapture[cle] = 0; });
+  detailsAsiatiquesOuvertsManuellement = false;
   document.getElementById('notes').value = '';
   document.getElementById('notesPiege').value = '';
   document.getElementById('selectPoste').value = '';
@@ -376,6 +518,8 @@ document.getElementById('captureForm').addEventListener('submit', async (e) => {
   startButton.disabled = false;
   stopButton.disabled = true;
   initialiserValeursParDefaut();
+  actualiserPeriodeCapture();
+  actualiserCompteursCapture();
   recupererMeteo();
 
   submitBtn.disabled = false;

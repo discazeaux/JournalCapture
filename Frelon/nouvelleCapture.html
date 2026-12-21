@@ -120,38 +120,80 @@
             </div>
         </div>
         <section class="capture-section-group capture-section-group--no-divider" aria-labelledby="captureCountsTitle">
-            <h3 class="capture-section-title" id="captureCountsTitle">Captures & observations</h3>
-            <table class="capture-grid">
-                <thead>
-                    <tr>
-                        <th>Espèce</th>
-                        <th>⚡ Nombres</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>
-                            <span class="espece-label">🐝 Frelon asiatique</span>
-                            <span class="espece-sub">Vespa velutina</span>
-                        </td>
-                        <td><input type="number" id="nombre" value="0" min="0"></td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="espece-label">🟡 Frelon européen</span>
-                            <span class="espece-sub">Vespa crabro</span>
-                        </td>
-                        <td><input type="number" id="nombre_europeen" value="0" min="0"></td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="espece-label">🐞 Abeille / guêpe</span>
-                            <span class="espece-sub">Autre insecte</span>
-                        </td>
-                        <td><input type="number" id="nombre_autres" value="0" min="0"></td>
-                    </tr>
-                </tbody>
-            </table>
+            <h3 class="capture-section-title" id="captureCountsTitle">Captures et observations</h3>
+            <p class="capture-season-note" id="captureSeasonNote">Pour le frelon asiatique, vérifiez la taille de chaque individu.</p>
+
+            <div class="capture-species capture-species--asian">
+                <div class="capture-species-heading">
+                    <div>
+                        <span class="espece-label">Frelon asiatique</span>
+                        <span class="espece-sub"><i>Vespa velutina</i></span>
+                    </div>
+                    <div class="capture-total">Total <output id="nombreTotalAsian" aria-live="polite">0</output></div>
+                </div>
+
+                <div class="capture-counter-list" id="asianDetailed" hidden>
+                    <div class="capture-counter-row">
+                        <div class="capture-counter-copy"><span>Reines (fondatrices)</span><small>Plus de 20 mm</small></div>
+                        <div class="capture-counter" role="group" aria-label="Nombre de reines fondatrices">
+                            <button type="button" class="capture-counter-button" data-counter="vv_fondatrices" data-change="-1" aria-label="Retirer une reine">−</button>
+                            <input type="number" class="capture-counter-input" id="vvFondatricesCount" data-counter="vv_fondatrices" min="0" step="1" value="0" aria-label="Nombre de reines fondatrices">
+                            <button type="button" class="capture-counter-button capture-counter-button--add" data-counter="vv_fondatrices" data-change="1" aria-label="Ajouter une reine">+</button>
+                        </div>
+                    </div>
+                    <div class="capture-counter-row">
+                        <div class="capture-counter-copy"><span>Ouvrières</span><small>Moins de 16 mm</small></div>
+                        <div class="capture-counter" role="group" aria-label="Nombre d'ouvrières">
+                            <button type="button" class="capture-counter-button" data-counter="vv_ouvrieres" data-change="-1" aria-label="Retirer une ouvrière">−</button>
+                            <input type="number" class="capture-counter-input" id="vvOuvrieresCount" data-counter="vv_ouvrieres" min="0" step="1" value="0" aria-label="Nombre d'ouvrières">
+                            <button type="button" class="capture-counter-button capture-counter-button--add" data-counter="vv_ouvrieres" data-change="1" aria-label="Ajouter une ouvrière">+</button>
+                        </div>
+                    </div>
+                    <div class="capture-counter-row">
+                        <div class="capture-counter-copy"><span>Je ne sais pas</span><small>Entre les deux ou abîmé</small></div>
+                        <div class="capture-counter" role="group" aria-label="Nombre d'individus indéterminés">
+                            <button type="button" class="capture-counter-button" data-counter="vv_indetermines" data-change="-1" aria-label="Retirer un individu indéterminé">−</button>
+                            <input type="number" class="capture-counter-input" id="vvIndeterminesCount" data-counter="vv_indetermines" min="0" step="1" value="0" aria-label="Nombre d'individus indéterminés">
+                            <button type="button" class="capture-counter-button capture-counter-button--add" data-counter="vv_indetermines" data-change="1" aria-label="Ajouter un individu indéterminé">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="capture-counter-row capture-counter-row--simple" id="asianSimple" hidden>
+                    <div class="capture-counter-copy"><span>Individus capturés</span><small>Total frelons asiatiques</small></div>
+                    <div class="capture-counter" role="group" aria-label="Nombre de frelons asiatiques">
+                        <button type="button" class="capture-counter-button" data-counter="nombre" data-change="-1" aria-label="Retirer un frelon asiatique">−</button>
+                        <input type="number" class="capture-counter-input" id="nombreSimpleCount" data-counter="nombre" min="0" step="1" value="0" aria-label="Nombre de frelons asiatiques">
+                        <button type="button" class="capture-counter-button capture-counter-button--add" data-counter="nombre" data-change="1" aria-label="Ajouter un frelon asiatique">+</button>
+                    </div>
+                </div>
+
+                <button type="button" class="capture-detail-toggle" id="toggleAsianDetails" aria-expanded="false" aria-controls="asianDetailed">Distinguer reines et ouvrières</button>
+            </div>
+
+            <div class="capture-species">
+                <div class="capture-species-heading">
+                    <div><span class="espece-label">Frelon européen</span><span class="espece-sub"><i>Vespa crabro</i></span></div>
+                    <div class="capture-counter" role="group" aria-label="Nombre de frelons européens">
+                        <button type="button" class="capture-counter-button" data-counter="nombre_europeen" data-change="-1" aria-label="Retirer un frelon européen">−</button>
+                        <input type="number" class="capture-counter-input" id="nombreEuropeenCount" data-counter="nombre_europeen" min="0" step="1" value="0" aria-label="Nombre de frelons européens">
+                        <button type="button" class="capture-counter-button capture-counter-button--add" data-counter="nombre_europeen" data-change="1" aria-label="Ajouter un frelon européen">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="capture-species">
+                <div class="capture-species-heading">
+                    <div><span class="espece-label">Abeille / guêpe</span><span class="espece-sub">Autre insecte</span></div>
+                    <div class="capture-counter" role="group" aria-label="Nombre d'abeilles ou de guêpes">
+                        <button type="button" class="capture-counter-button" data-counter="nombre_autres" data-change="-1" aria-label="Retirer une abeille ou une guêpe">−</button>
+                        <input type="number" class="capture-counter-input" id="nombreAutresCount" data-counter="nombre_autres" min="0" step="1" value="0" aria-label="Nombre d'abeilles ou de guêpes">
+                        <button type="button" class="capture-counter-button capture-counter-button--add" data-counter="nombre_autres" data-change="1" aria-label="Ajouter une abeille ou une guêpe">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <p class="capture-protocol-alert" id="captureProtocolAlert" role="status" hidden>Pensez à retirer le piège : les captures de frelons européens dépassent celles des frelons asiatiques sur cette saisie.</p>
         </section>
 
         <section class="capture-section-group capture-section-group--no-divider" aria-labelledby="captureNotesTitle">
